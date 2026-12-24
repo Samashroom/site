@@ -16,6 +16,7 @@ const { title, href, bgColor, icon } = Astro.props;
   style={`background-color: ${bgColor}; border: 4px outset ${bgColor};`}
   title={title}
   target="_blank"
+  rel="noopener noreferrer"
 >
   <div class = "button-link__icon"><i class={`fa-solid ${icon}`}></i></div>
   <p>{title}</p>

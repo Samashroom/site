@@ -10,14 +10,19 @@ import Footer from "../components/footer.astro";
 import Description from "../components/Desctiption.astro";
 
 import AstroSeo from "@northsoon/astro-seo";
+
+const canonicalUrl = new URL(Astro.url.pathname, "https://samashroom.ru").href;
+const defaultDescription = "Самашрум — музыка, видео и творческие проекты.";
+const pageDescription = description ?? defaultDescription;
+const openGraphImage = "https://samashroom.ru/assets/face.png";
 ---
 
 <!doctype html>
 <html lang="ru">
   <head>
     <title>{title ?? "Самашрум"}</title>
-    <meta name="image" content="https://samashroom.ru/face.png" />
-    <meta name="description" content={description} />
+    <meta name="image" content={openGraphImage} />
+    <meta name="description" content={pageDescription} />
     <meta charset="utf-8" />
     <link rel="icon" href="/assets/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
@@ -29,15 +34,15 @@ import AstroSeo from "@northsoon/astro-seo";
   <AstroSeo
     title={title}
     titleTemplate="%s | Самашрум"
-    description={description}
-    canonical="https://samashroom.ru"
+    description={pageDescription}
+    canonical={canonicalUrl}
     openGraph={{
-      url: "https://samashroom.ru",
+      url: canonicalUrl,
       title: title,
-      description: description,
+      description: pageDescription,
       images: [
         {
-          url: "https://samashroom.ru/og-image.jpg", // 👈 исправьте URL на свой
+          url: openGraphImage,
           width: 1200,
           height: 630,
           alt: "Превью сайта",

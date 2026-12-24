@@ -1,5 +1,4 @@
 ---
-// HotspotSound.astro
 import image from "../assets/face.png";
 import clownSound from "../assets/clown.mp3";
 const hotspots = [
@@ -7,16 +6,17 @@ const hotspots = [
 ];
 ---
 
-<div style="position: relative; height: 200px; width: 200px; margin: 0;">
+<div class="photo">
   <img 
     src={image.src}
-    alt="Interactive"
-    style="height: 200px;"
+    alt="Портрет персонажа Самашрума"
   />
   
   {hotspots.map(hotspot => (
-    <div
+    <button
+      type="button"
       class="hotspot"
+      aria-label="Включить звук"
       data-sound={hotspot.sound}
       style={{
         position: 'absolute',
@@ -27,12 +27,12 @@ const hotspots = [
         cursor: 'pointer',
         borderRadius: '50%'
       }}
-    ></div>
+    ></button>
   ))}
 </div>
 
 <script>
-  document.querySelectorAll('.hotspot').forEach(el => {
+  document.querySelectorAll<HTMLButtonElement>('.hotspot').forEach(el => {
     const soundUrl = el.dataset.sound;
     const audio = new Audio(soundUrl);
     
@@ -42,3 +42,28 @@ const hotspots = [
     });
   });
 </script>
+
+<style>
+  .photo {
+    position: relative;
+    height: 200px;
+    width: 200px;
+    margin: 0;
+  }
+
+  .photo img {
+    display: block;
+    height: 200px;
+  }
+
+  .hotspot {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .hotspot:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+</style>
